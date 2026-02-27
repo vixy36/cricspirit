@@ -1,37 +1,51 @@
-# Vercel Redirect
+# CricSpirit CMS (Next.js 15)
 
-It redirects the website request from facebook to any blog while keeping the meta data for the each link. This app uses [Next.js](https://nextjs.org/) and the SSR!
+Production-ready custom CMS starter using Next.js 15 App Router, Prisma, PostgreSQL, NextAuth JWT, Cloudinary, Tailwind, ShadCN-style UI components, and Zod.
 
-### Requirements
+## Setup
 
-- [WordPress](https://wordpress.org/)
-- [WPGraphQL](https://www.wpgraphql.com/)
-- Environment variables (see below)
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy environment file:
+   ```bash
+   cp .env.example .env
+   ```
+3. Configure PostgreSQL and Cloudinary values in `.env`.
+4. Generate Prisma client and run migrations:
+   ```bash
+   npm run prisma:generate
+   npm run prisma:migrate -- --name init
+   ```
+5. Seed sample data:
+   ```bash
+   npm run prisma:seed
+   ```
+6. Run development server:
+   ```bash
+   npm run dev
+   ```
 
-```
-git clone https://github.com/viswaah/vercel-redirect.git
-```
+## Default Admin
+- Email: `admin@cms.local`
+- Password: `Admin123!`
 
-Add an `.env.local` file to the root with the following:
-
-```
-GRAPHQL_ENDPOINT="https://wordpressite.com/graphql/"
-```
-
-Then run the development server,
-
+## Production Build Test
 ```bash
-npm run dev
-# or
-yarn dev
+npm run build
+npm run start
 ```
 
-| Name             | Required | Default | Description                                                 |
-| ---------------- | -------- | ------- | ----------------------------------------------------------- |
-| GRAPHQL_ENDPOINT | Yes      | -       | WordPress WPGraphQL endpoint (ex: https://host.com/graphl/) |
+## Folder Structure
 
-To get the particular post from link https://wordpressdomain.com/path
-Replace it by https://newverceldomain.vercel.app/path
-When you post this new vercel link on facebook,
-It shows the post metadata and content from the vercel,
-When user click on this link it will redirect them to the actual wordpress domain.
+- `app/` public routes + admin protected dashboard + server actions
+- `app/admin/` CMS panel (overview, posts, categories, tags, media, users)
+- `components/` reusable UI and form components
+- `lib/` auth, prisma, validation, cloudinary, utilities
+- `prisma/` schema and seed
+
+## RBAC
+- Admin: full access
+- Editor: can edit all posts
+- Author: can edit only own posts
